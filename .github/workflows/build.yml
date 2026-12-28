@@ -1,0 +1,41 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk GlassDialer-16.0-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlassDialer-APK
+          path: GlassDialer-16.0-debug.apk
+      - name: Attach APK to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" GlassDialer-16.0-debug.apk \
+            --title "GlassDialer $GITHUB_REF_NAME" \
+            --notes "GlassDialer $GITHUB_REF_NAME debug APK (Android 8+). Install from your Files app and allow installs from that source." \
+            || gh release upload "$GITHUB_REF_NAME" GlassDialer-16.0-debug.apk --clobber
