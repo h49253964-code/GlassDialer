@@ -7,7 +7,7 @@ a 3D background that reacts to how you tilt your phone, round avatars,
 and everything directly in its place. No ads, no account, no tracking —
 your contacts, call history and settings stay on your device.
 
-Current version: **16.3** · Android 8.0 (API 26) or newer ·
+Current version: **16.4** · Android 8.0 (API 26) or newer ·
 Package: `com.glass.dialer`
 
 ## Features
@@ -37,6 +37,12 @@ Package: `com.glass.dialer`
 - **Statistics**: calls, talk time, top contacts, 7- and 30-day charts
 - **Backup** export/import, optionally password-encrypted
   (AES-GCM + PBKDF2)
+- **Optional call recording** (16.4, off by default, Settings → Calls):
+  recordings stay on your phone and can be played, shared or deleted in
+  the app. Honest limit: Android blocks the phone audio track for
+  third-party apps (the Samsung dialer is a system app), so on many
+  phones only your own voice is captured or the recording stays silent.
+  Only record with the other person's consent and check your local laws
 - **Home-screen widget** with favorites and dynamic shortcuts
 - **6 languages**: English (default on fresh install), Deutsch,
   Español, Français, 日本語, Türkçe — switchable any time in settings
@@ -62,7 +68,7 @@ around a single self-contained web UI in
 GlassDialer is not on the Play Store yet. Every push builds a debug APK
 with GitHub Actions: open the **Actions** tab of this repository, pick
 the latest **Build APK** run and download the **GlassDialer-APK**
-artifact. Tagged versions (`v16.3`, …) also get the APK attached to a
+artifact. Tagged versions (`v16.4`, …) also get the APK attached to a
 GitHub Release.
 
 Install the APK from your Files app (Downloads), allow installs from
@@ -77,9 +83,10 @@ GlassDialer → ⋮ → "Allow restricted settings").
 GlassDialer only asks for what a phone app needs: contacts and call
 history (to show them), phone (to place and manage calls), call
 screening (spam protection), notifications and exact alarms (callback
-and birthday reminders), and photo access only when you pick a
-background photo yourself. No internet permission, no location, no
-microphone recording.
+and birthday reminders), photo access only when you pick a
+background photo yourself, and microphone access only if you switch on
+the optional call recording yourself (off by default). No internet
+permission, no location.
 
 ## Privacy
 

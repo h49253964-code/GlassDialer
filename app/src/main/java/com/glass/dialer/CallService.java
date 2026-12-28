@@ -64,14 +64,14 @@ public class CallService extends InCallService {
   @Override public void onCallRemoved(Call c){
     if(c==second){ c.unregisterCallback(cb); android.telecom.DisconnectCause dc2=c.getDetails().getDisconnectCause(); if(skind.equals("waiting")&&dc2!=null&&dc2.getCode()==android.telecom.DisconnectCause.MISSED) missed(sname,snum); second=null; skind=""; push2(); return; }
     if(c!=current) return;
-    c.unregisterCallback(cb); stopRing(); prox(false); voice(false);
+    c.unregisterCallback(cb); stopRing(); prox(false); voice(false); Rec.stop();
     android.telecom.DisconnectCause dc=c.getDetails().getDisconnectCause();
     if(wasRinging&&!answered&&dc!=null&&dc.getCode()==android.telecom.DisconnectCause.MISSED) missed();
     if(second!=null){
       Call p=second; boolean waiting=skind.equals("waiting");
       second=null; skind=""; current=p; lname=sname; lnum=snum; lrisk=""; sname=""; snum="";
       if(waiting){ wasRinging=true; answered=false; silenced=false; startRing(); upd(p); }
-      else { try{ if(p.getState()==Call.STATE_HOLDING) p.unhold(); }catch(Exception e){} notif(0); push(); }
+      else { try{ if(p.getState()==Call.STATE_HOLDING) p.unhold(); }catch(Exception e){} notif(0); push(); if(p.getState()==Call.STATE_ACTIVE) Rec.start(this,lname,lnum); }
       push2(); return;
     }
     getSystemService(NotificationManager.class).cancel(7);
@@ -87,6 +87,10 @@ public class CallService extends InCallService {
   void upd(Call c){
     int s=c.getState();
     if(s==Call.STATE_ACTIVE) answered=true;
+    // v16.4: optionale Aufzeichnung (Opt-in, Standard aus, siehe Rec.java)
+    if(s==Call.STATE_ACTIVE) Rec.start(this,lname,lnum);
+    else if(s==Call.STATE_HOLDING) Rec.pause();
+    else if(s==Call.STATE_DISCONNECTED||s==Call.STATE_DISCONNECTING) Rec.stop();
     if(s==Call.STATE_ACTIVE||s==Call.STATE_DIALING) prox(!spk);
     if(s==Call.STATE_RINGING){ startRing(); if(listener==null) notif(1); open(); }
     else { stopRing(); if(s!=Call.STATE_DISCONNECTED){ notif(!own&&(s==Call.STATE_DIALING||s==Call.STATE_CONNECTING)?2:0); open(); } }
@@ -293,8 +297,10 @@ public class CallService extends InCallService {
 
   static void push2(){ if(listener!=null) listener.onSecond(second==null?"":skind,sname,snum); }
   static void swapRoles(){
+    Rec.stop();
     Call t=current; current=second; second=t; String x=lname; lname=sname; sname=x; x=lnum; lnum=snum; snum=x;
     skind="held"; lrisk=""; push(); push2();
+    if(inst!=null&&current!=null&&current.getState()==Call.STATE_ACTIVE) Rec.start(inst,lname,lnum);
   }
 
   static void push(){

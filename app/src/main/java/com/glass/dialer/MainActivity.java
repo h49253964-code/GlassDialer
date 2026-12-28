@@ -494,6 +494,16 @@ public class MainActivity extends Activity implements CallService.L {
     @JavascriptInterface public void pickRingtone(){ runOnUiThread(()->{
       Intent i=new Intent(RingtoneManager.ACTION_RINGTONE_PICKER).putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE,RingtoneManager.TYPE_RINGTONE);
       startActivityForResult(i,3); }); }
+    /** v16.4: Anrufaufzeichnung (Opt-in). Berechtigung nur auf Wunsch anfragen. */
+    @JavascriptInterface public boolean recPerm(){ return ok(Manifest.permission.RECORD_AUDIO); }
+    @JavascriptInterface public void askRecPerm(){ runOnUiThread(()->requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},5)); }
+    @JavascriptInterface public String recState(){ return Rec.state(); }
+    @JavascriptInterface public void recStop(){ Rec.stop(); }
+    @JavascriptInterface public String recList(){ return Rec.list(MainActivity.this); }
+    @JavascriptInterface public boolean recPlay(String name){ return Rec.play(MainActivity.this,name); }
+    @JavascriptInterface public String recPlaying(){ return Rec.playing(); }
+    @JavascriptInterface public void recShare(String name){ runOnUiThread(()->Rec.share(MainActivity.this,name)); }
+    @JavascriptInterface public boolean recDelete(String name){ return Rec.delete(MainActivity.this,name); }
     @JavascriptInterface public void answer(){ runOnUiThread(()->CallService.act(1,false)); }
     @JavascriptInterface public void hangup(){ runOnUiThread(()->CallService.act(2,false)); }
     @JavascriptInterface public void hold(boolean b){ runOnUiThread(()->CallService.act(3,b)); }
