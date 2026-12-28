@@ -7,7 +7,7 @@ a 3D background that reacts to how you tilt your phone, round avatars,
 and everything directly in its place. No ads, no account, no tracking —
 your contacts, call history and settings stay on your device.
 
-Current version: **16.2** · Android 8.0 (API 26) or newer ·
+Current version: **16.3** · Android 8.0 (API 26) or newer ·
 Package: `com.glass.dialer`
 
 ## Features
@@ -22,10 +22,12 @@ Package: `com.glass.dialer`
   embers, petals — plus the tilting 3D glass shapes
 - **Global search** for contacts, history, unknown numbers, notes,
   settings and actions; contact search with T9 and without umlauts
-- **Contact details**, tidied up in 16.2: one clear date, compact
-  history, calm statistics line, full history on tap, best time to
-  call, birthday, country (when it isn't your own) and spam risk; labels (Family/Friends/School/Work/Other),
-  notes, speed dial and callback reminders
+- **Contact details**, tidied up: one clear date, compact history,
+  calm statistics line, full history on tap, best time to call,
+  birthday, country (when it isn't your own) and spam risk. Label,
+  callback reminder, speed dial, note and sharing actions sit in
+  compact rows that only expand when you tap them (16.3), and the
+  card opens more smoothly
 - **Birthday reminders** (opt-in): the evening before, on the day, or
   both — with Call/Message buttons right in the notification
 - **QR codes**: share a contact as a QR code or save it as an image;
@@ -60,7 +62,7 @@ around a single self-contained web UI in
 GlassDialer is not on the Play Store yet. Every push builds a debug APK
 with GitHub Actions: open the **Actions** tab of this repository, pick
 the latest **Build APK** run and download the **GlassDialer-APK**
-artifact. Tagged versions (`v16.2`, …) also get the APK attached to a
+artifact. Tagged versions (`v16.3`, …) also get the APK attached to a
 GitHub Release.
 
 Install the APK from your Files app (Downloads), allow installs from
