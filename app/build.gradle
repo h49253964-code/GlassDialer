@@ -2,6 +2,6 @@ plugins{id 'com.android.application'}
 android{
   namespace 'com.glass.dialer'
   compileSdk 34
-  defaultConfig{applicationId 'com.glass.dialer';minSdk 26;targetSdk 34;versionCode 46;versionName '16.0'}
+  defaultConfig{applicationId 'com.glass.dialer';minSdk 26;targetSdk 34;versionCode 48;versionName '16.2'}
   compileOptions{sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
 }
