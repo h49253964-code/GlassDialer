@@ -10,6 +10,10 @@ your contacts, call history and settings stay on your device.
 Current version: **16.4** · Android 8.0 (API 26) or newer ·
 Package: `com.glass.dialer`
 
+## Screenshots
+
+![GlassDialer screenshots](screenshots/glassdialer-screenshots-clean.jpg)
+
 ## Features
 
 - **Four tabs** — Favorites, Recents, Contacts, Keypad — plus settings
